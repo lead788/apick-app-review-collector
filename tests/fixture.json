@@ -1,0 +1,59 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "1234567890"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/app_reviews": {
+      "reviews": [
+        {
+          "rating": 1,
+          "author": "사용자A",
+          "date": "2026-11-01",
+          "text": "로그인이 안 됩니다"
+        },
+        {
+          "rating": 5,
+          "author": "사용자B",
+          "date": "2026-11-02",
+          "text": "편해요"
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "평점": 1,
+    "작성자": "사용자A"
+  },
+  "expectedRows": [
+    {
+      "입력값": "1234567890",
+      "평점": 1,
+      "작성자": "사용자A",
+      "날짜": "2026-11-01",
+      "내용": "로그인이 안 됩니다",
+      "처리상태": "완료",
+      "플래그": "낮은 평점"
+    },
+    {
+      "입력값": "1234567890",
+      "평점": 5,
+      "작성자": "사용자B",
+      "날짜": "2026-11-02",
+      "내용": "편해요",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/app_reviews"
+  ],
+  "expectedFirstParams": {
+    "appId": "1234567890",
+    "country": "kr",
+    "page": "1"
+  }
+}

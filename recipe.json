@@ -1,0 +1,94 @@
+{
+  "id": "apick-app-review-collector",
+  "bin": "app-review-collector",
+  "title": "앱 리뷰 수집·평점 요약",
+  "description": "앱스토어 앱의 리뷰를 모아 평점별 건수와 최근 불만 리뷰를 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "appid"
+  },
+  "options": [
+    {
+      "name": "country",
+      "help": "국가 코드",
+      "default": "kr"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/app_reviews",
+      "params": {
+        "appId": "{input}",
+        "country": "{opt.country}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "평점",
+      "path": [
+        "rating",
+        "score"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "작성자",
+      "path": [
+        "author",
+        "user"
+      ]
+    },
+    {
+      "name": "날짜",
+      "path": [
+        "date"
+      ]
+    },
+    {
+      "name": "내용",
+      "path": [
+        "text",
+        "content"
+      ],
+      "fmt": "cut:80"
+    }
+  ],
+  "rows": {
+    "path": [
+      "reviews",
+      "items"
+    ]
+  },
+  "flags": [
+    {
+      "label": "낮은 평점",
+      "when": [
+        {
+          "col": "평점",
+          "op": "le",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "avg",
+      "col": "평점",
+      "title": "평균 평점"
+    },
+    {
+      "type": "flagged",
+      "title": "낮은 평점 리뷰"
+    }
+  ]
+}
